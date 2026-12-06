@@ -143,15 +143,15 @@
 				"typeProperties": {
 					"notebookPath": "/caresync-repo/caresync-abd-repo/Landing To Bronze",
 					"baseParameters": {
-						"landing_timestamp": {
-							"value": "@variables('start_time')",
-							"type": "Expression"
-						},
-						"source_system": {
+						"Source System": {
 							"value": "@activity('Read table details').output.firstRow.source_system",
 							"type": "Expression"
 						},
-						"table_name": {
+						"Landing Timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						},
+						"Table Name": {
 							"value": "@activity('Read table details').output.firstRow.bronze_table_name",
 							"type": "Expression"
 						}
@@ -184,11 +184,11 @@
 				"typeProperties": {
 					"notebookPath": "/caresync-repo/caresync-abd-repo/bronze to silver",
 					"baseParameters": {
-						"landing_timestamp": {
+						"Landing Timestamp": {
 							"value": "@variables('start_time')",
 							"type": "Expression"
 						},
-						"table_name": {
+						"Table Name": {
 							"value": "@activity('Read table details').output.firstRow.silver_table_name",
 							"type": "Expression"
 						}
