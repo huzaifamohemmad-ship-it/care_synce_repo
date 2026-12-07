@@ -122,7 +122,7 @@
 				]
 			},
 			{
-				"name": "Landing To Bronze",
+				"name": "Landing to Bronze",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
@@ -143,16 +143,16 @@
 				"typeProperties": {
 					"notebookPath": "/caresync-repo/caresync-abd-repo/Landing To Bronze",
 					"baseParameters": {
-						"Source System": {
+						"source_system": {
 							"value": "@activity('Read table details').output.firstRow.source_system",
 							"type": "Expression"
 						},
-						"Landing Timestamp": {
-							"value": "@variables('start_time')",
+						"table_name": {
+							"value": "@activity('Read table details').output.firstRow.bronze_table_name",
 							"type": "Expression"
 						},
-						"Table Name": {
-							"value": "@activity('Read table details').output.firstRow.bronze_table_name",
+						"landing_timestamp": {
+							"value": "@variables('start_time')",
 							"type": "Expression"
 						}
 					}
@@ -163,11 +163,11 @@
 				}
 			},
 			{
-				"name": "Bronze To Silver",
+				"name": "Bronze to Silver",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "Landing To Bronze",
+						"activity": "Landing to Bronze",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -184,12 +184,12 @@
 				"typeProperties": {
 					"notebookPath": "/caresync-repo/caresync-abd-repo/bronze to silver",
 					"baseParameters": {
-						"Landing Timestamp": {
-							"value": "@variables('start_time')",
+						"table_name": {
+							"value": "@activity('Read table details').output.firstRow.silver_table_name",
 							"type": "Expression"
 						},
-						"Table Name": {
-							"value": "@activity('Read table details').output.firstRow.silver_table_name",
+						"landing_timestamp": {
+							"value": "@variables('start_time')",
 							"type": "Expression"
 						}
 					}
